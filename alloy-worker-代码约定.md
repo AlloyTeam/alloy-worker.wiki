@@ -1,5 +1,3 @@
-# alloy-worker 代码约定
-
 Alloy-worker 对 `postMessage`/`onmessage` 通信 API  进行了 RPC 封装. 通过**代码约定**, 使代码编写更加简洁, 功能维护和拓展更加容易.
 
 ## 相关概念
