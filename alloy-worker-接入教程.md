@@ -161,7 +161,7 @@ Available on:
 
 <img src="https://user-images.githubusercontent.com/4598445/87221526-3be06700-c39f-11ea-9e66-9d6c6cceb209.jpg" width="500" />
 
-到此, 你的项目已经具备 Worker 能力, 怎么使用 alloy-worker, [请看这里](./alloy-worker%20%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B.md).
+到此, 你的项目已经具备 Worker 能力, 怎么使用 alloy-worker, [请看这里](https://github.com/AlloyTeam/alloy-worker/wiki/alloy-worker-%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B).
 
 ## 可能遇到的问题
 
