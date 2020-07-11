@@ -54,7 +54,7 @@ this.cookie.getCookie().then((payload) => {
 * `getCookie` 为具体事务, 表示获取 cookie 的事务.
 
 ---
-> 想了解 alloy-worker 如何封装通信为 Promise, 请查看 [alloy-worker 技术细节](./alloy-worker%20%E6%8A%80%E6%9C%AF%E7%BB%86%E8%8A%82.md).
+> 想了解 alloy-worker 如何封装通信为 Promise, 请查看 [alloy-worker 技术细节][alloy-worker 技术细节].
 
 ## 添加新事务
 
@@ -175,6 +175,7 @@ function monitor(monitorId: WorkerMonitorId): void {
 
 Alloy-worker 已经是你项目源码的一部分, 你可以任意去改造它, 一些没有详细展开的细节点建议走读代码了解. 如果遇到其他问题, 请给我们提 issue.
 
+[alloy-worker 技术细节]: https://github.com/AlloyTeam/alloy-worker/wiki/alloy-worker-%E6%8A%80%E6%9C%AF%E7%BB%86%E8%8A%82
 [alloy-worker 代码约定]: https://github.com/AlloyTeam/alloy-worker/wiki/alloy-worker-%E4%BB%A3%E7%A0%81%E7%BA%A6%E5%AE%9A
 
 ## EOF
