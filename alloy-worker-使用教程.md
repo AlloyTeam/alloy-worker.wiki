@@ -1,5 +1,3 @@
-# alloy-worker 使用教程
-
 Alloy-worker 对原始 Web Worker 通信能力进行了 RPC 封装,  **约定了 Worker 代码的组织方式和调用方式**. 初始化源码后, Web Worker 就是项目的一项基础能力, 你也可以自由地去使用和修改它.
 
 ## 实例化 alloy-worker
