@@ -146,7 +146,7 @@ $ npm run dist
 
 当你看到下图的输出, 表明你的项目已经实现 Worker 资源的构建!
 
-![](./img/build-worker-success.jpg)
+![build-worker-success](https://user-images.githubusercontent.com/4598445/87221513-21a68900-c39f-11ea-877a-67b039b7df13.jpg)
 
 ## 查看接入是否成功
 
@@ -161,8 +161,7 @@ Available on:
 
 打开控制台, 如果看到下图的 log. 恭喜你! 你的项目已经成功接入 alloy-worker.
 
-<img src="./img/add-worker-success.jpg" width="500" />
-
+<img src="https://user-images.githubusercontent.com/4598445/87221526-3be06700-c39f-11ea-9e66-9d6c6cceb209.jpg" width="500" />
 
 到此, 你的项目已经具备 Worker 能力, 怎么使用 alloy-worker, [请看这里](./alloy-worker%20%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B.md).
 
