@@ -83,7 +83,7 @@ $ node ./src/worker/one-script/index.js demo-test
 
 生成新事务模板后, 改动的源码主要包括 4 个文件, 如下图所示.
 
-<img src="./img/action-template.jpg" width="600" />
+<img src="https://user-images.githubusercontent.com/4598445/87221620-ff613b00-c39f-11ea-8e73-4adfedd7fd36.jpg" width="600" />
 
 其中:
 * `action-type.ts` 包含新事务的类型声明.
