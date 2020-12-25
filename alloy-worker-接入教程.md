@@ -131,7 +131,7 @@ alloyWorker.workerAbilityTest.communicationTest()
 Alloy-worker 构建脚本依赖一些 npm 包, 跑构建前先安装一下.
 
 ```sh
-$ npm i webpack-manifest-plugin -D
+$ npm i webpack-manifest-plugin@3 -D
 ```
 
 终于可以愉快地开始构建.
