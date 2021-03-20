@@ -80,12 +80,12 @@ const webpackConfig = {
 ```
 
 添加的 plugins 用于解决 2 个问题:
-* 主线程通过 Worker 资源 url 使用 Worker, 需要知道 Worker js 名称, 特别是生产构建后文件名会带 hash.
-* 主线程和 Worker 线程同构代码需要区分环境, 使用 `webpack.DefinePlugin` 的构建变量 `__WOKRER__` 区分.
+* Worker 线程需要构建为独立 js 资源, 通过这个 plugin 实现.
+* 主线程和 Worker 线程同构代码需要区分环境, plugin 提供了构建变量 `__WOKRER__`.
 
 ## 创建 alloy-worker
 
-在主线程引入 alloy-worker, 实例化和调用 alloy-worker. 参考 `template/src/template/index.ts`.
+在主线程引入 alloy-worker, 实例化和调用 alloy-worker. 在 `template/src/template/index.ts` 中添加如下代码.
 
 ```js
 import createAlloyWorker from '../worker/index';
