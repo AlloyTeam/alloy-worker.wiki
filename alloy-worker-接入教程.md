@@ -26,6 +26,14 @@ Worker 源码在 `alloy-worker/src/worker` 目录, 复制该目录到 `template`
 $ cd /path/to/test
 $ cp -r ./alloy-worker/src/worker ./template/src/
 ```
+
+## 复制 alloy-worker-plugin
+
+```sh
+$ cd /path/to/test
+cp -r ./alloy-worker/src/plugin ./template/src/alloy-worker-plugin
+```
+
 ## 复制 Worker 类型声明
 
 Alloy-worker 的 TypeScript 类型声明在 `alloy-worker/src/typings/worker.d.ts` 中. 复制该文件到 `template` 的相同目录.
@@ -55,48 +63,18 @@ Alloy-worker 依赖 `__WORKER__` 这个构建变量. 需要在 `./eslintrc.js` �
     },
 ```
 
-## 复制构建脚本
+## 主线程构建添加 alloy-worker-plugin
 
-项目构建中的 Worker 需要打包为独立的 js 资源, 因此 `alloy-worker` 提供了独立打包的 webpack 配置. 构建脚本在 `alloy-worker/worker-script`, 将该目录复制到 `template` 中.
+接入 alloy-worker 后, 主线程构建需添加 alloy-worker 的 webpack plugin.
 
-```sh
-$ cd /path/to/test
-$ cp -rf alloy-worker/worker-script ./template/
-```
-
-有 2 项配置需要对齐项目的配置, 在 `worker-script/project.config.js` 中:
-
-* `outputPath`: Worker 构建输出目录, 默认是 `./dist`; 如果项目使用了其他输出目录, 需要对齐项目.
-* `isProduction`: 用于区分构建模式, 默认判断方式是 `process.env.NODE_ENV === 'production'`; 需对齐项目的判断方式.
-
-## 添加 Worker 构建
-
-项目原来的构建称为主线程构建, 把 Worker 构建添加到主线程构建流程. 将 alloy-worker 的构建配置也作为创建 webpack compiler 的参数.
-
-在 tempalte 中修改 `template/script/build.js`.
+在 `template` 中修改 `template/scripts/get-webpack-config.js`.
 
 ```diff
-+ const preWorkConfig = require('../worker-script/worker.webpack.config');
-- const preWorkConfig = undefined;
-const webpackConfig = ...
-
-const compiler = webpack([preWorkConfig, webpackConfig].filter(c => !!c));
-```
-
- **Worker 配置需放在主线程配置前**, 因为主线程构建依赖 Worker 构建出来的 js 文件.
-
-## 主线程构建添加 plugins
-
-接入 alloy-worker 后, 主线程构建需添加一些 webpack plugin.
-
-在 `template` 中修改 `template/script/get-webpack-config.js`.
-
-```diff
-+ const PluginForMainThreadBuild = require('../worker-script/plugin-for-main-thread-build');
++ const AlloyWorkerPlugin = require('../src/alloy-worker-plugin/alloy-worker-plugin');
 
 const webpackConfig = {
     plugins: [
-+        ...PluginForMainThreadBuild,
++        new AlloyWorkerPlugin({}),
     ],
 };
 ```
@@ -127,12 +105,6 @@ alloyWorker.workerAbilityTest.communicationTest()
 ```
 
 ## 跑构建
-
-Alloy-worker 构建脚本依赖一些 npm 包, 跑构建前先安装一下.
-
-```sh
-$ npm i webpack-manifest-plugin@3 -D
-```
 
 终于可以愉快地开始构建.
 ```sh
