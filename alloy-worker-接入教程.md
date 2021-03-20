@@ -27,7 +27,7 @@ $ cd /path/to/test
 $ cp -r ./alloy-worker/src/worker ./template/src/
 ```
 
-## 复制 alloy-worker-plugin
+## 复制 alloy-worker-plugin
 
 ```sh
 $ cd /path/to/test
@@ -116,7 +116,13 @@ $ npm run dist
 
 当你看到下图的输出, 表明你的项目已经实现 Worker 资源的构建!
 
-![build-worker-success](https://user-images.githubusercontent.com/4598445/87221513-21a68900-c39f-11ea-877a-67b039b7df13.jpg)
+
+```js
+➜  template git:(master) ✗ tnpm run dev
+                  Asset       Size      Chunks
+        worker-index.js    153 KiB              [emitted]        
+    worker-index.js.map    176 KiB              [emitted] [dev]  
+```
 
 ## 查看接入是否成功
 
