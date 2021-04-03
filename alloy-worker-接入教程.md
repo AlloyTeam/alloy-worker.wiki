@@ -1,58 +1,47 @@
-前端业务中, 需将 Web Worker 的业务代码打包为独立文件. 所以 alloy-worker **并不是一个 npm 包**. 需要你手动将它融合到你的项目里, 并成为**项目源码的一部分**. 好在手动也不复杂, 而且不会影响现有业务.
+前端业务中, 需将 Web Worker 的业务代码打包为独立文件. 需要你调用 alloy-worker npm 包, 并手动将它的源码融合到你的项目里, 成为**项目源码的一部分**. 好在手动也不复杂, 而且不会影响现有业务.
 
 ## 接入前提
 
 Alloy-worker 源码基于 TypeScript 编写, 使用 Webpack4 构建. 这对项目有 2 点要求: 
 
-* 项目需支持 TypeScript 代码构建. 如果未支持, 可以先接入, 在接入过程中解决 ts 构建报错.
-* 项目使用非 Webpack4 版本可能会出现构建报错.
+* 项目需支持 TypeScript 代码构建. 未支持也可以先接入, 在接入过程中解决 ts 构建报错.
+* 项目使用非 Webpack4+ 版本可能会出现构建报错.
 
 以 github 上名为 [template](https://github.com/CntChen/template) 的项目为例, 了解如何接入 alloy-worker.
 
 ## 下载源码
-将 `template` 和 `alloy-worker` clone 到本地同级目录.
+将 `template` clone 到本地目录.
 
 ```sh
-$ cd /path/to/test
 $ git clone https://github.com/CntChen/template.git
-$ git clone https://github.com/AlloyTeam/alloy-worker.git
+```
+
+## 安装依赖
+
+```sh
+$ cd /path/to/template
+$ npm install alloy-worker -D
 ```
 
 ## 复制 Worker 源码
 
-Worker 源码在 `alloy-worker/src/worker` 目录, 复制该目录到 `template` 的相同目录.
+将 worker 通信源码复制到 `template` 项目目录中, 默认复制到 `src/worker` 目录下.
 
 ```sh
-$ cd /path/to/test
-$ cp -r ./alloy-worker/src/worker ./template/src/
+$ cd /path/to/template
+$ npx alloy-worker eject
+$ git status
+      + src/worker/
 ```
 
-## 复制 alloy-worker-plugin
+## 添加 Worker 类型声明
 
-```sh
-$ cd /path/to/test
-cp -r ./alloy-worker/src/plugin ./template/src/alloy-worker-plugin
-```
+Alloy-worker 的 TypeScript 类型声明在 `alloy-worker/src/typings/worker.d.ts` 中. 在 `template/tsconfig.json` 中添加类型声明.
 
-## 复制 Worker 类型声明
-
-Alloy-worker 的 TypeScript 类型声明在 `alloy-worker/src/typings/worker.d.ts` 中. 复制该文件到 `template` 的相同目录.
-
-```sh
-$ cd /path/to/test
-$ mkdir -p template/src/typings
-$ cp ./alloy-worker/src/typings/worker.d.ts ./template/src/typings/
-```
-
-如果类型声明查找目录未包括 `./src/typings`, 需在 `tsconfig.json` 中添加.
-
-```diff
-{
-    "typeRoots": [
-+       "./src/typings",
-        "./node_modules/@types"
-    ]
-}
+```diff 
++    "files": [
++       "./node_modules/alloy-worker/lib/typings/index.d.ts"
++   ],
 ```
 
 Alloy-worker 依赖 `__WORKER__` 这个构建变量. 需要在 `./eslintrc.js` 中添加声明.
@@ -70,7 +59,7 @@ Alloy-worker 依赖 `__WORKER__` 这个构建变量. 需要在 `./eslintrc.js` �
 在 `template` 中修改 `template/scripts/get-webpack-config.js`.
 
 ```diff
-+ const AlloyWorkerPlugin = require('../src/alloy-worker-plugin/alloy-worker-plugin');
++ const AlloyWorkerPlugin = require('alloy-worker/lib/plugin');
 
 const webpackConfig = {
     plugins: [
