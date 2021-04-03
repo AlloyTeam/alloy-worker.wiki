@@ -2,10 +2,10 @@
 
 ## 接入前提
 
-Alloy-worker 源码基于 TypeScript 编写, 使用 Webpack4 构建. 这对项目有 2 点要求: 
+alloy-worker 源码基于 TypeScript 编写, 使用 Webpack4 构建. 这对项目有 2 点要求: 
 
 * 项目需支持 TypeScript 代码构建. 未支持也可以先接入, 在接入过程中解决 ts 构建报错.
-* 项目需是 Webpack 版本需要 v4 及以上.
+* 项目需是 Webpack 版本 v4 及以上.
 
 以 github 上名为 [template](https://github.com/CntChen/template) 的项目为例, 了解如何接入 alloy-worker.
 
@@ -16,7 +16,7 @@ Alloy-worker 源码基于 TypeScript 编写, 使用 Webpack4 构建. 这对项�
 $ git clone https://github.com/CntChen/template.git
 ```
 
-## 安装依赖
+## 安装 alloy-worker
 
 ```sh
 $ cd /path/to/template
@@ -25,7 +25,7 @@ $ npm install alloy-worker -D
 
 ## 复制 Worker 源码
 
-将 worker 通信源码复制到 `template` 项目目录中, 默认复制到 `src/worker` 目录下.
+将 worker 通信源码复制到 `template` 项目目录中, 会复制到 `src/worker` 目录下.
 
 ```sh
 $ cd /path/to/template
@@ -34,7 +34,7 @@ $ git status
       + src/worker/
 ```
 
-## 添加 Worker 类型声明
+## 添加类型声明
 
 alloy-worker 的 TypeScript 类型声明添加到 `./tsconfig.json`.
 
@@ -46,19 +46,21 @@ alloy-worker 的 TypeScript 类型声明添加到 `./tsconfig.json`.
 }
 ```
 
-Alloy-worker 依赖 `__WORKER__` 这个构建变量. 需要在 `./eslintrc.js` 中添加声明.
+alloy-worker 依赖 `__WORKER__` 这个构建变量. 需要在 `./eslintrc.js` 中添加声明.
 
-```json
+```js
+{
     globals: {
         __WORKER__: 'readonly'
-    },
+    }
+}
 ```
 
 ## 主线程构建添加 alloy-worker-plugin
 
 接入 alloy-worker 后, 主线程构建需添加 alloy-worker 插件.
 
-在 `template` 中修改 `template/scripts/get-webpack-config.js`.
+在 `template` 中修改 `scripts/get-webpack-config.js`.
 
 ```diff
 const AlloyWorkerPlugin = require('alloy-worker/lib/plugin');
@@ -99,6 +101,7 @@ alloyWorker.workerAbilityTest.communicationTest()
 
 终于可以愉快地开始构建.
 ```sh
+$ npm i
 // dev
 $ npm run dev
 // dist
@@ -140,7 +143,7 @@ Alloy-worker 的 ts 规则可能和项目里的不一致, ts check 可能报错.
 
 ### 代码转译
 
-Alloy-worker 项目本身采用 Babel7 + browserslist + core-js 实现按需 transpile/polyfil.
+alloy-worker 项目本身采用 Babel7 + browserslist + core-js 实现按需 transpile/polyfil.
 
 接入后, alloy-worker 已经成为你项目源码的一部分, 所以 ES6+ 源码的 transpile/polyfill 由项目接管. 主要关注主线程和 Worker 线程中的 `Promise` 和 `async/await` 在目标浏览器(如 IE10)的运行情况.
 
