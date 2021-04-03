@@ -5,7 +5,7 @@
 Alloy-worker 源码基于 TypeScript 编写, 使用 Webpack4 构建. 这对项目有 2 点要求: 
 
 * 项目需支持 TypeScript 代码构建. 未支持也可以先接入, 在接入过程中解决 ts 构建报错.
-* 项目使用非 Webpack4+ 版本可能会出现构建报错.
+* 项目需是 Webpack 版本需要 v4 及以上.
 
 以 github 上名为 [template](https://github.com/CntChen/template) 的项目为例, 了解如何接入 alloy-worker.
 
@@ -36,34 +36,36 @@ $ git status
 
 ## 添加 Worker 类型声明
 
-Alloy-worker 的 TypeScript 类型声明在 `alloy-worker/src/typings/worker.d.ts` 中. 在 `template/tsconfig.json` 中添加类型声明.
+alloy-worker 的 TypeScript 类型声明添加到 `./tsconfig.json`.
 
-```diff 
-+    "files": [
-+       "./node_modules/alloy-worker/lib/typings/index.d.ts"
-+   ],
+```json
+{
+     "files": [
+        "./node_modules/alloy-worker/lib/typings/index.d.ts"
+    ],
+}
 ```
 
 Alloy-worker 依赖 `__WORKER__` 这个构建变量. 需要在 `./eslintrc.js` 中添加声明.
 
-```diff
+```json
     globals: {
-+        __WORKER__: 'readonly'
+        __WORKER__: 'readonly'
     },
 ```
 
 ## 主线程构建添加 alloy-worker-plugin
 
-接入 alloy-worker 后, 主线程构建需添加 alloy-worker 的 webpack plugin.
+接入 alloy-worker 后, 主线程构建需添加 alloy-worker 插件.
 
 在 `template` 中修改 `template/scripts/get-webpack-config.js`.
 
 ```diff
-+ const AlloyWorkerPlugin = require('alloy-worker/lib/plugin');
+const AlloyWorkerPlugin = require('alloy-worker/lib/plugin');
 
 const webpackConfig = {
     plugins: [
-+        new AlloyWorkerPlugin({}),
+         new AlloyWorkerPlugin({}),
     ],
 };
 ```
